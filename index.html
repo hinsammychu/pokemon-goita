@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ポケモンごいた" />
+  <meta name="theme-color" content="#1B1917" />
+  <title>ポケモンごいた | Pokémon GOITA</title>
+  <link rel="icon" type="image/png" href="assets/ball1.png" />
+  <link rel="apple-touch-icon" href="assets/mv_logo.png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app" class="app-root">
+    <!-- =========================================================
+         SCREEN 1: TITLE & MODE SELECTION (inspired by official app)
+         ========================================================= -->
+    <section id="screen-title" class="screen screen-title active">
+      <div class="title-bg-tiles" aria-hidden="true">
+        <img class="bg-tile t1" src="assets/koma/20_01.png" alt="" />
+        <img class="bg-tile t2" src="assets/koma/30_02.png" alt="" />
+        <img class="bg-tile t3" src="assets/koma/50_01.png" alt="" />
+        <img class="bg-tile t4" src="assets/koma/50_02.png" alt="" />
+        <img class="bg-tile t5" src="assets/koma/10_01.png" alt="" />
+        <img class="bg-tile t6" src="assets/koma/30_01.png" alt="" />
+        <img class="bg-tile t7" src="assets/koma/40_01.png" alt="" />
+        <img class="bg-tile t8" src="assets/koma/40_02.png" alt="" />
+      </div>
+
+      <div class="title-corner-balls" aria-hidden="true">
+        <img class="corner-ball tl" src="assets/ball1.png" alt="" />
+        <img class="corner-ball tr" src="assets/ball2.png" alt="" />
+        <img class="corner-ball bl" src="assets/ball3.png" alt="" />
+        <img class="corner-ball br" src="assets/ball4.png" alt="" />
+      </div>
+
+      <div class="title-topbar">
+        <button id="btn-lang-toggle" class="pill-btn small" type="button">日本語 / 繁中</button>
+        <div class="title-topbar-right">
+          <button id="btn-title-rules" class="pill-btn small" type="button">📖 <span data-i18n="rulesBtn">規則圖鑑</span></button>
+          <button id="btn-title-settings" class="pill-btn small" type="button">⚙️ <span data-i18n="settingsBtn">遊戲設定</span></button>
+        </div>
+      </div>
+
+      <div class="title-center">
+        <div class="logo-wrap">
+          <img src="assets/mv_logo.png" alt="ポケモンごいた Pokémon GOITA" class="hero-logo" />
+        </div>
+        <p class="hero-subtitle" data-i18n="subtitle">日本ごいた協會認定規則 · 2對2 策略讀心牌戲</p>
+
+        <div class="mode-cards">
+          <button id="btn-open-solo" class="mode-btn mode-solo" type="button">
+            <img src="assets/ball1.png" alt="" class="mode-icon" />
+            <div class="mode-text">
+              <strong data-i18n="modeSolo">單人對戰</strong>
+              <span data-i18n="modeSoloDesc">1人 + 3位AI · 隨時隨地開局</span>
+            </div>
+            <span class="mode-arrow">›</span>
+          </button>
+
+          <button id="btn-open-local" class="mode-btn mode-local" type="button">
+            <img src="assets/ball2.png" alt="" class="mode-icon" />
+            <div class="mode-text">
+              <strong data-i18n="modeLocal">同機多人</strong>
+              <span data-i18n="modeLocalDesc">2～4人輪流傳遞 · iPad/iPhone 聚會必備</span>
+            </div>
+            <span class="mode-arrow">›</span>
+          </button>
+
+          <button id="btn-open-online" class="mode-btn mode-online" type="button">
+            <img src="assets/ball4.png" alt="" class="mode-icon" />
+            <div class="mode-text">
+              <strong data-i18n="modeOnline">線上連線</strong>
+              <span data-i18n="modeOnlineDesc">2～4人跨裝置房間 · 不足自動補AI</span>
+            </div>
+            <span class="mode-arrow">›</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCREEN 2: SETUP LOBBY (Solo / Local 2-4P / Online 2-4P)
+         ========================================================= -->
+    <section id="screen-setup" class="screen screen-setup">
+      <div class="setup-shell">
+        <header class="setup-header">
+          <button id="btn-setup-back" class="icon-circle-btn" type="button" aria-label="Back">←</button>
+          <h2 id="setup-title">對戰設定</h2>
+          <div style="width:40px"></div>
+        </header>
+
+        <div id="setup-body" class="setup-body">
+          <!-- Populated dynamically by app.js for Solo / Local / Online -->
+        </div>
+
+        <footer id="setup-footer" class="setup-footer">
+          <button id="btn-start-match" class="primary-goita-btn" type="button">
+            <span data-i18n="startGame">開始對戰</span>
+          </button>
+        </footer>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCREEN 3: MAIN GAME TABLE
+         ========================================================= -->
+    <section id="screen-game" class="screen screen-game">
+      <!-- Top HUD Bar -->
+      <header class="game-hud">
+        <div class="score-board">
+          <div class="team-pill team-a" id="hud-team-a">
+            <div class="team-balls">
+              <img src="assets/ball1.png" alt="" />
+              <img src="assets/ball2.png" alt="" />
+            </div>
+            <div class="team-meta">
+              <span class="team-name" data-i18n="teamA">紅藍隊</span>
+              <div class="team-score-row">
+                <strong id="score-team-a">0</strong>
+                <span class="score-cap">/ <span class="target-score-num">150</span></span>
+              </div>
+              <div class="score-bar"><div id="bar-team-a" class="score-bar-fill"></div></div>
+            </div>
+          </div>
+
+          <div class="round-pill">
+            <span id="hud-round-label">第 1 局</span>
+          </div>
+
+          <div class="team-pill team-b" id="hud-team-b">
+            <div class="team-meta right">
+              <span class="team-name" data-i18n="teamB">金紫隊</span>
+              <div class="team-score-row">
+                <strong id="score-team-b">0</strong>
+                <span class="score-cap">/ <span class="target-score-num">150</span></span>
+              </div>
+              <div class="score-bar"><div id="bar-team-b" class="score-bar-fill"></div></div>
+            </div>
+            <div class="team-balls">
+              <img src="assets/ball3.png" alt="" />
+              <img src="assets/ball4.png" alt="" />
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-actions">
+          <button id="btn-tracker" class="hud-btn" type="button" title="殘牌表" aria-label="Tile Tracker">📊</button>
+          <button id="btn-game-rules" class="hud-btn" type="button" title="規則" aria-label="Rules">?</button>
+          <button id="btn-sound-toggle" class="hud-btn" type="button" title="音效" aria-label="Sound">🔊</button>
+          <button id="btn-game-menu" class="hud-btn" type="button" title="選單" aria-label="Menu">☰</button>
+        </div>
+      </header>
+
+      <!-- Main Playmat Area -->
+      <main class="playmat">
+        <!-- Decorative Official Playmat Background -->
+        <div class="playmat-bg" aria-hidden="true">
+          <div class="playmat-diamond"></div>
+          <div class="playmat-watermark">
+            <img src="assets/mv_logo.png" alt="" />
+          </div>
+          <!-- Counter-clockwise Turn Arrows -->
+          <svg class="turn-arrows-svg" viewBox="0 0 240 240" fill="none">
+            <!-- Top: Right -> Left -->
+            <path d="M168 30 L78 30" stroke="rgba(120,82,34,0.34)" stroke-width="5" stroke-linecap="round"/>
+            <path d="M90 20 L74 30 L90 40" stroke="rgba(120,82,34,0.34)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Left: Top -> Bottom -->
+            <path d="M30 72 L30 162" stroke="rgba(120,82,34,0.34)" stroke-width="5" stroke-linecap="round"/>
+            <path d="M20 150 L30 166 L40 150" stroke="rgba(120,82,34,0.34)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Bottom: Left -> Right -->
+            <path d="M72 210 L162 210" stroke="rgba(120,82,34,0.34)" stroke-width="5" stroke-linecap="round"/>
+            <path d="M150 200 L166 210 L150 220" stroke="rgba(120,82,34,0.34)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Right: Bottom -> Top -->
+            <path d="M210 168 L210 78" stroke="rgba(120,82,34,0.34)" stroke-width="5" stroke-linecap="round"/>
+            <path d="M200 90 L210 74 L220 90" stroke="rgba(120,82,34,0.34)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <!-- 4-Seat Table Grid -->
+        <div class="table-grid">
+          <!-- NORTH SEAT (Partner / Top) -->
+          <div class="seat-zone seat-top" data-pos="top">
+            <div class="seat-header compact" id="seat-header-top"></div>
+            <div class="opp-hand-fan horizontal" id="hand-top"></div>
+            <div class="played-grid horizontal top-board" id="board-top"></div>
+            <div class="speech-bubble" id="bubble-top"></div>
+          </div>
+
+          <!-- MIDDLE ROW: WEST | CENTER | EAST -->
+          <div class="table-middle-row">
+            <!-- WEST SEAT (Left Opponent) -->
+            <div class="seat-zone seat-left" data-pos="left">
+              <div class="seat-side-wrap">
+                <div class="seat-header vertical" id="seat-header-left"></div>
+                <div class="opp-hand-fan vertical" id="hand-left"></div>
+                <div class="played-grid vertical left-board" id="board-left"></div>
+              </div>
+              <div class="speech-bubble" id="bubble-left"></div>
+            </div>
+
+            <!-- CENTER STATUS & ACTIVE ATTACK FOCUS -->
+            <div class="table-center">
+              <div id="turn-banner" class="turn-banner">
+                <img id="turn-banner-ball" src="assets/ball1.png" alt="" />
+                <span id="turn-banner-text">輪到你！</span>
+              </div>
+              <div id="center-attack-indicator" class="center-attack-indicator hidden">
+                <span class="attack-tag">目前攻牌</span>
+                <div class="attack-preview-row">
+                  <img id="center-attack-img" src="" alt="" />
+                  <div class="attack-preview-meta">
+                    <strong id="center-attack-name"></strong>
+                    <span id="center-attack-pts"></span>
+                  </div>
+                </div>
+              </div>
+              <div id="phase-hint" class="phase-hint"></div>
+            </div>
+
+            <!-- EAST SEAT (Right Opponent) -->
+            <div class="seat-zone seat-right" data-pos="right">
+              <div class="seat-side-wrap">
+                <div class="played-grid vertical right-board" id="board-right"></div>
+                <div class="opp-hand-fan vertical" id="hand-right"></div>
+                <div class="seat-header vertical" id="seat-header-right"></div>
+              </div>
+              <div class="speech-bubble" id="bubble-right"></div>
+            </div>
+          </div>
+
+          <!-- SOUTH SEAT (Viewer's Played Board) -->
+          <div class="seat-zone seat-bottom" data-pos="bottom">
+            <div class="played-grid horizontal bottom-board" id="board-bottom"></div>
+            <div class="speech-bubble" id="bubble-bottom"></div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Bottom Interactive Hand & Action Dock -->
+      <footer class="hand-dock" id="hand-dock">
+        <div class="hand-dock-top">
+          <div class="seat-header compact self-header" id="seat-header-bottom"></div>
+          <div id="selection-bar" class="selection-bar">
+            <span id="selection-info" class="selection-info"></span>
+            <button id="btn-confirm-play" class="action-btn confirm hidden" type="button">確認出牌</button>
+            <button id="btn-pass" class="action-btn pass hidden" type="button">なし / PASS</button>
+          </div>
+        </div>
+        <div id="hand-bottom" class="player-hand" role="list" aria-label="Your hand"></div>
+      </footer>
+
+      <!-- Floating Remaining Tile Tracker Drawer -->
+      <aside id="tracker-drawer" class="tracker-drawer hidden" aria-label="Remaining Tile Tracker">
+        <div class="tracker-head">
+          <strong data-i18n="trackerTitle">場上殘牌表</strong>
+          <button id="btn-close-tracker" class="mini-close-btn" type="button">✕</button>
+        </div>
+        <div id="tracker-grid" class="tracker-grid"></div>
+      </aside>
+
+      <!-- Dramatic Round Intro Slash Banner (inspired by official app_img3.jpg) -->
+      <div id="round-intro-overlay" class="round-intro-overlay hidden">
+        <div class="slash-banner">
+          <div class="slash-top">
+            <div class="slash-team">
+              <img src="assets/ball3.png" alt="" />
+              <img src="assets/ball4.png" alt="" />
+            </div>
+            <div id="slash-team-b-names" class="slash-names"></div>
+          </div>
+          <div id="slash-round-title" class="slash-round-title">第 1 局</div>
+          <div class="slash-bottom">
+            <div class="slash-team">
+              <img src="assets/ball1.png" alt="" />
+              <img src="assets/ball2.png" alt="" />
+            </div>
+            <div id="slash-team-a-names" class="slash-names"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pass & Play Privacy Curtain -->
+      <div id="privacy-overlay" class="overlay-backdrop hidden">
+        <div class="privacy-card">
+          <img id="privacy-ball" src="assets/ball1.png" alt="" class="privacy-ball" />
+          <h2 id="privacy-title">請交給玩家</h2>
+          <p id="privacy-sub">確認旁人未看到手牌後點擊繼續</p>
+          <button id="btn-privacy-ready" class="primary-goita-btn" type="button" data-i18n="privacyBtn">查看手牌並開始回合</button>
+        </div>
+      </div>
+
+      <!-- 5-Pidgey Decision Modal -->
+      <div id="five-pidgey-overlay" class="overlay-backdrop hidden">
+        <div class="modal-card compact-modal">
+          <div class="modal-badge purple">五し / 5 POKE</div>
+          <h2 data-i18n="fivePidgeyTitle">宣言：五波波（五し）！</h2>
+          <div class="five-pidgey-preview">
+            <img src="assets/koma/10_01.png" alt="波波" />
+            <img src="assets/koma/10_01.png" alt="波波" />
+            <img src="assets/koma/10_01.png" alt="波波" />
+            <img src="assets/koma/10_01.png" alt="波波" />
+            <img src="assets/koma/10_01.png" alt="波波" />
+          </div>
+          <p id="five-pidgey-text" class="modal-desc"></p>
+          <div class="modal-btn-row">
+            <button id="btn-five-continue" class="primary-goita-btn" type="button" data-i18n="fivePidgeyContinue">繼續對局</button>
+            <button id="btn-five-redeal" class="secondary-goita-btn" type="button" data-i18n="fivePidgeyRedeal">重新發牌</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Round / Match Result Modal -->
+      <div id="result-overlay" class="overlay-backdrop hidden">
+        <div class="modal-card result-card">
+          <div id="result-badge" class="modal-badge gold">あがり！</div>
+          <h2 id="result-title">本局獲勝</h2>
+          <div id="result-winner-row" class="result-winner-row"></div>
+          <div id="result-tiles-showcase" class="result-tiles-showcase"></div>
+          <div id="result-points-display" class="result-points-display"></div>
+          <div id="result-scoreboard" class="result-scoreboard"></div>
+          <div class="modal-btn-row" id="result-btn-row"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SHARED MODALS: RULES / SETTINGS / IN-GAME MENU
+         ========================================================= -->
+    <div id="modal-rules" class="overlay-backdrop hidden">
+      <div class="modal-card scrollable-modal">
+        <div class="modal-header">
+          <h2 data-i18n="rulesBtn">規則圖鑑</h2>
+          <button class="mini-close-btn modal-close-trigger" type="button">✕</button>
+        </div>
+        <div id="rules-content" class="modal-scroll-body"></div>
+      </div>
+    </div>
+
+    <div id="modal-settings" class="overlay-backdrop hidden">
+      <div class="modal-card compact-modal">
+        <div class="modal-header">
+          <h2 data-i18n="settingsBtn">遊戲設定</h2>
+          <button class="mini-close-btn modal-close-trigger" type="button">✕</button>
+        </div>
+        <div class="settings-list">
+          <label class="setting-row">
+            <span data-i18n="settingQuickTap">單擊直接出牌（關閉則為兩段點擊防誤觸）</span>
+            <input type="checkbox" id="opt-quick-tap" />
+          </label>
+          <label class="setting-row">
+            <span data-i18n="settingSound">竹牌音效</span>
+            <input type="checkbox" id="opt-sound" checked />
+          </label>
+          <label class="setting-row">
+            <span data-i18n="settingTracker">顯示殘牌計數器按鈕</span>
+            <input type="checkbox" id="opt-tracker" checked />
+          </label>
+          <div class="setting-row">
+            <span data-i18n="settingSpeed">AI 出牌速度</span>
+            <div class="seg-control small" id="opt-ai-speed">
+              <button type="button" data-val="normal" class="active" data-i18n="speedNormal">標準</button>
+              <button type="button" data-val="fast" data-i18n="speedFast">快速</button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <span>語言 / 言語</span>
+            <div class="seg-control small" id="opt-lang">
+              <button type="button" data-val="zh" class="active">繁體中文</button>
+              <button type="button" data-val="ja">日本語</button>
+            </div>
+          </div>
+        </div>
+        <div id="ingame-menu-extra" class="ingame-menu-extra hidden">
+          <button id="btn-restart-match" class="secondary-goita-btn" type="button">重新開始本場比賽</button>
+          <button id="btn-quit-to-title" class="danger-goita-btn" type="button" data-i18n="backToTitle">回到主畫面</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Global Toast Notification -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  </div>
+
+  <!-- Scripts (works both offline via file:// and on web servers) -->
+  <script defer src="js/constants.js"></script>
+  <script defer src="js/sound.js"></script>
+  <script defer src="js/engine.js"></script>
+  <script defer src="js/ai.js"></script>
+  <script defer src="js/network.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
